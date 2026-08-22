@@ -16,11 +16,28 @@ Submission and operator package for [Hrizn MCP](https://api-docs.hrizn.io/guides
 ## Quick start
 
 ```bash
-node scripts/generate-submission.mjs
-node scripts/validate-submission.mjs
+npm run generate   # writes chatgpt-app-submission.json (62 tools)
+npm run validate   # checks JSON, hints, and test cases
 ```
 
-See [docs/SUBMISSION.md](docs/SUBMISSION.md) for the full OpenAI portal workflow.
+## OpenAI portal
+
+1. Open [platform.openai.com/apps-manage](https://platform.openai.com/apps-manage).
+2. Add MCP URL `https://mcp.app.hrizn.io/mcp` and select **Scan Tools**.
+3. Upload `chatgpt-app-submission.json` when the portal offers Codex-assisted import.
+4. After Scan Tools, union-add the instance OAuth callback on Auth0 (see [docs/SUBMISSION.md](docs/SUBMISSION.md)).
+
+## Codex usage
+
+```toml
+# ~/.codex/config.toml
+[mcp_servers.hrizn]
+url = "https://mcp.app.hrizn.io/mcp"
+```
+
+Sign in with OAuth when prompted. Save dealership grants on **MCP** in app.hrizn.io before calling tools.
+
+Full operator workflow: [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
 ## Related repositories
 
