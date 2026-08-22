@@ -1,0 +1,25 @@
+{
+  "name": "hrizn",
+  "displayName": "Hrizn",
+  "version": "1.0.0",
+  "description": "Content Operating System for automotive dealerships. Connect ChatGPT and Codex to granted Hrizn rooftops over OAuth: live inventory, Dealer DNA, IdeaClouds and pages, OEM-compliance checks, Social Hub, and Market Maker.",
+  "author": {
+    "name": "Hrizn",
+    "email": "support@hrizn.io",
+    "url": "https://www.hrizn.io"
+  },
+  "homepage": "https://api-docs.hrizn.io/guides/hrizn-mcp",
+  "repository": "https://github.com/Horizn-Cloud/hrizn-codex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "hrizn",
+    "mcp",
+    "chatgpt",
+    "codex",
+    "automotive",
+    "dealership",
+    "inventory",
+    "oauth"
+  ],
+  "logo": "assets/logo.svg"
+}

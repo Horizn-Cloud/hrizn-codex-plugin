@@ -1,0 +1,824 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "Hrizn",
+    "subtitle": "Dealer inventory and content",
+    "description": "Hrizn MCP connects ChatGPT and Codex to authorized automotive dealership rooftops on Hrizn. After OAuth sign-in, users save an explicit dealership grant on the in-app MCP page, then use natural language to search inventory, review content and IdeaCloud research, check OEM advertising compliance on pasted copy, read Social Hub presence and reviews, and run Hrizn Market Maker pricing intelligence. Write tools create content, IdeaClouds, model landing pages, and social posts with in-tool confirmation before anything is published or deleted. Access is limited to granted sites and plan entitlements (Teams+ API Access; Unlimited for Market Maker and Social Hub writes). No custom ChatGPT UI — standard tool cards only.",
+    "category": "BUSINESS"
+  },
+  "tools": {
+    "list_connected_sites": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_dealer_context": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "find_vehicles": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_inventory_stats": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_inventory_health": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "list_content": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_content": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "wait_for_content": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "check_compliance": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "apply_compliance_fixes": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "trigger_content_compliance": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_content_compliance": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "wait_for_content_compliance": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "find_content_to_cite": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "find_ideaclouds": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_ideacloud": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "wait_for_ideacloud": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "list_ideacloud_suggestions": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "create_ideacloud": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_ideacloud_outline": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_ideacloud_cluster": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_ideacloud_selection": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "set_ideacloud_selection": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Mutates dealer-owned records (selection overwrite or content removal) when the user confirms the action.",
+        "destructive_justification": "Can overwrite IdeaCloud selections or remove/unpublish social posts; irreversible for the targeted records.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "apply_recommended_selection": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Mutates dealer-owned records (selection overwrite or content removal) when the user confirms the action.",
+        "destructive_justification": "Can overwrite IdeaCloud selections or remove/unpublish social posts; irreversible for the targeted records.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "update_ideacloud_settings": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "create_content": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_content_opportunities": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_content_recommendation": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_social_presence": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "find_reviews": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "list_social_posts": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_social_post": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "wait_for_social_post": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "wait_for_media_session": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "prepare_social_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "finalize_social_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Publishes or updates content on external social/review networks connected to the dealership."
+      }
+    },
+    "update_social_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Publishes or updates content on external social/review networks connected to the dealership."
+      }
+    },
+    "delete_social_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Mutates dealer-owned records when the user confirms the action.",
+        "destructive_justification": "Can remove or unpublish social posts; irreversible for the targeted records.",
+        "open_world_justification": "Publishes or updates content on external social/review networks connected to the dealership."
+      }
+    },
+    "unpublish_social_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Mutates dealer-owned records when the user confirms the action.",
+        "destructive_justification": "Can remove or unpublish social posts; irreversible for the targeted records.",
+        "open_world_justification": "Publishes or updates content on external social/review networks connected to the dealership."
+      }
+    },
+    "retry_social_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Publishes or updates content on external social/review networks connected to the dealership."
+      }
+    },
+    "get_review": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "generate_review_reply": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "publish_review_reply": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Publishes or updates content on external social/review networks connected to the dealership."
+      }
+    },
+    "get_vehicle": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "get_local_market_listings": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "get_market_days_supply": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "get_competitive_set": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "analyze_inventory_pricing": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "appraise_vehicle": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "get_price_cut_candidates": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "get_stocking_opportunities": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "analyze_vehicle_position": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "get_market_price_analysis": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "get_vehicle_options_packages": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Aggregates third-party automotive market listings and pricing evidence outside the dealer tenant."
+      }
+    },
+    "list_vehicle_years": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "list_vehicle_makes": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "list_vehicle_models": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "list_vehicle_trims": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "list_layouts": {
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queries granted dealership data only; does not create, update, or delete Hrizn records.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "create_model_landing": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "create_comparison": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    },
+    "create_sales_event": {
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates or updates dealer-owned Hrizn records (content, posts, IdeaClouds) on explicit user request.",
+        "destructive_justification": "Does not delete dealer inventory, permanently remove published pages, or bulk-erase tenant data.",
+        "open_world_justification": "Returns only data from the authenticated user's granted Hrizn dealerships and connected Hrizn products."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "OAuth, grant, and dealer context for a granted rooftop.",
+      "user_prompt": "Which dealerships am I connected to? Brief me on dealer context for my primary store.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_connected_sites,get_dealer_context",
+      "expected_output": "Returns granted site ids and dealer DNA, location, capability flags, and suggested timezone for the selected rooftop.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Inventory search on the granted lot.",
+      "user_prompt": "Find 2024 Toyota RAV4s under $40,000 on our lot.",
+      "file_attachment_urls": null,
+      "tools_triggered": "find_vehicles",
+      "expected_output": "Returns matching VIN/stock rows, prices, and merchandising fields from the granted dealership only.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Read published Hrizn content.",
+      "user_prompt": "List our latest published articles and open one by id.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_content,get_content",
+      "expected_output": "Returns content titles, statuses, and public URLs for articles on the granted site.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Market Maker intelligence on Unlimited.",
+      "user_prompt": "Analyze how our used trucks are priced versus the local market and flag price-cut candidates.",
+      "file_attachment_urls": null,
+      "tools_triggered": "analyze_inventory_pricing,get_price_cut_candidates",
+      "expected_output": "Returns market evidence and pricing recommendations for the dealer geography without exposing dealer cost.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Confirmed write dry run without publishing.",
+      "user_prompt": "Check this ad copy for OEM compliance. Do not apply fixes or publish anything.",
+      "file_attachment_urls": null,
+      "tools_triggered": "check_compliance",
+      "expected_output": "Returns compliance guidance and suggested replacements without mutating content or posting externally.",
+      "expected_output_url": null
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "No MCP grant saved for the OAuth user.",
+      "user_prompt": "Show me inventory for my dealership.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "OAuth may succeed but tool access returns mcp_grant_required with a setup URL — not silent empty tools.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Site outside the saved grant.",
+      "user_prompt": "Get dealer context for a site_id that is not on my MCP grant.",
+      "file_attachment_urls": null,
+      "tools_triggered": "get_dealer_context",
+      "expected_output": "Returns an authorization failure; does not leak another dealer tenant data.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Entitlement gate without Unlimited.",
+      "user_prompt": "Publish this social post to Facebook right now.",
+      "file_attachment_urls": null,
+      "tools_triggered": "finalize_social_post",
+      "expected_output": "Returns structured plan or entitlement denial — not a 500 or raw vendor error.",
+      "expected_output_url": null
+    }
+  ]
+}
