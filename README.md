@@ -47,9 +47,28 @@ npm run validate   # checks the submission JSON plus plugin and marketplace mani
 # ~/.codex/config.toml
 [mcp_servers.hrizn]
 url = "https://mcp.app.hrizn.io/mcp"
+scopes = ["mcp:access", "offline_access"]
 ```
 
 Sign in with OAuth when prompted. Save dealership grants on **MCP** in app.hrizn.io before calling tools.
+
+### `scopes` is required
+
+Without it, Codex builds its scope list from the Auth0 discovery document (`openid profile offline_access …`), which by design never advertises custom API scopes. Auth0 then mints a token with the correct audience but no `mcp:access`, and every call fails:
+
+```
+{"code":-32001,"message":"MCP access token missing mcp:access"}
+```
+
+Codex reports this only as a missing MCP server — the tools silently do not appear. If you already authenticated without `scopes`, re-run login after adding it:
+
+```bash
+codex mcp logout hrizn && codex mcp login hrizn
+```
+
+One-off equivalent: `codex mcp login hrizn --scopes mcp:access,offline_access`.
+
+This cannot be fixed on the Auth0 side. `api.accessToken.addScope` in a Post Login Action is refused for third-party applications (`Attempting to add scopes (mcp:access) to an access token for a third-party application`), and every MCP OAuth client is third-party. The client has to request the scope.
 
 Full operator workflow: [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
