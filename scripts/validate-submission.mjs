@@ -2,7 +2,7 @@
 /**
  * Validate chatgpt-app-submission.json for OpenAI Apps portal upload.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -156,6 +156,28 @@ function readJsonFile(filePath, label) {
   }
 }
 
+function validatePluginAssets(pluginInterface) {
+  const assetRefs = [
+    ['composerIcon', pluginInterface.composerIcon],
+    ['logo', pluginInterface.logo],
+    ...(pluginInterface.screenshots ?? []).map((entry, index) => [`screenshots[${index}]`, entry]),
+  ];
+
+  for (const [field, ref] of assetRefs) {
+    if (typeof ref !== 'string' || ref.length === 0) {
+      fail(`plugin.json interface.${field} is required.`);
+      continue;
+    }
+    if (!ref.startsWith('./')) {
+      fail(`plugin.json interface.${field} must be a relative path beginning with "./".`);
+      continue;
+    }
+    if (!existsSync(path.join(PLUGIN_DIR, ref))) {
+      fail(`plugin.json interface.${field} points at missing asset ${ref}`);
+    }
+  }
+}
+
 function validateListingFiles() {
   const mcp = readJsonFile(path.join(PLUGIN_DIR, '.mcp.json'), 'plugins/hrizn/.mcp.json');
   if (mcp && mcp.mcpServers?.hrizn?.url !== 'https://mcp.app.hrizn.io/mcp') {
@@ -179,6 +201,7 @@ function validateListingFiles() {
     if ((plugin.interface?.defaultPrompt ?? []).length > 3) {
       fail('plugin.json interface.defaultPrompt accepts at most 3 entries.');
     }
+    validatePluginAssets(plugin.interface ?? {});
   }
 
   const marketplace = readJsonFile(

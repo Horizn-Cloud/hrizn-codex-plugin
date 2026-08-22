@@ -41,8 +41,8 @@
       "Check this draft for OEM compliance issues"
     ],
     "brandColor": "#566BA1",
-    "composerIcon": "./assets/logo.svg",
-    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/app-icon.png",
+    "logo": "./assets/logo.png",
     "screenshots": []
   }
 }
