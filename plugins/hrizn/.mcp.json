@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hrizn": {
+      "type": "http",
+      "url": "https://mcp.app.hrizn.io/mcp",
+      "note": "Hosted Hrizn MCP server. OAuth on first connection; save at least one dealership grant on the MCP page in app.hrizn.io before calling tools. Legacy hzk_ API keys remain supported."
+    }
+  }
+}

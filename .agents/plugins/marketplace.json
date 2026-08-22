@@ -1,0 +1,20 @@
+{
+  "name": "hrizn",
+  "interface": {
+    "displayName": "Hrizn"
+  },
+  "plugins": [
+    {
+      "name": "hrizn",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hrizn"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

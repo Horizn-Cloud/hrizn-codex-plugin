@@ -1,0 +1,48 @@
+{
+  "name": "hrizn",
+  "version": "1.0.0",
+  "description": "Content Operating System for automotive dealerships. Connect ChatGPT and Codex to granted Hrizn rooftops over OAuth: live inventory, Dealer DNA, IdeaClouds and pages, OEM-compliance checks, Social Hub, and Market Maker.",
+  "author": {
+    "name": "Horizn, Inc.",
+    "email": "support@hrizn.io",
+    "url": "https://www.hrizn.io"
+  },
+  "homepage": "https://api-docs.hrizn.io/guides/hrizn-mcp",
+  "repository": "https://github.com/Horizn-Cloud/hrizn-codex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "hrizn",
+    "mcp",
+    "chatgpt",
+    "codex",
+    "automotive",
+    "dealership",
+    "inventory",
+    "oauth"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Hrizn",
+    "shortDescription": "Dealer inventory, content, and market data",
+    "longDescription": "Hrizn is the Content Operating System for automotive dealerships. Connect over OAuth and pick the rooftops each client may reach, then work with live inventory, Dealer DNA, IdeaClouds and landing pages, OEM compliance checks, Social Hub publishing, reviews, and Market Maker pricing and stocking analysis.",
+    "developerName": "Horizn, Inc.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://hrizn.io",
+    "privacyPolicyURL": "https://hrizn.io/privacy",
+    "termsOfServiceURL": "https://hrizn.io/terms",
+    "defaultPrompt": [
+      "Show inventory health for my dealership",
+      "Draft a model landing page for our best-selling trim",
+      "Check this draft for OEM compliance issues"
+    ],
+    "brandColor": "#566BA1",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "screenshots": []
+  }
+}

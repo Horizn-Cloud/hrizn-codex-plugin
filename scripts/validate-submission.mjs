@@ -145,16 +145,55 @@ function validateTestCases(cases, label, { exactCount, allowNullTools }) {
   }
 }
 
-function validateListingFiles() {
-  const mcpPath = path.join(repoRoot, '.mcp.json');
+const PLUGIN_DIR = path.join(repoRoot, 'plugins', 'hrizn');
+
+function readJsonFile(filePath, label) {
   try {
-    const mcp = JSON.parse(readFileSync(mcpPath, 'utf8'));
-    const url = mcp?.mcpServers?.hrizn?.url;
-    if (url !== 'https://mcp.app.hrizn.io/mcp') {
-      fail('.mcp.json must point hrizn at https://mcp.app.hrizn.io/mcp');
-    }
+    return JSON.parse(readFileSync(filePath, 'utf8'));
   } catch {
-    fail('.mcp.json is missing or invalid.');
+    fail(`${label} is missing or invalid.`);
+    return null;
+  }
+}
+
+function validateListingFiles() {
+  const mcp = readJsonFile(path.join(PLUGIN_DIR, '.mcp.json'), 'plugins/hrizn/.mcp.json');
+  if (mcp && mcp.mcpServers?.hrizn?.url !== 'https://mcp.app.hrizn.io/mcp') {
+    fail('plugins/hrizn/.mcp.json must point hrizn at https://mcp.app.hrizn.io/mcp');
+  }
+
+  const plugin = readJsonFile(
+    path.join(PLUGIN_DIR, '.codex-plugin', 'plugin.json'),
+    'plugins/hrizn/.codex-plugin/plugin.json',
+  );
+  if (plugin) {
+    if (plugin.name !== 'hrizn') {
+      fail('plugin.json name must be "hrizn" to match the plugin directory.');
+    }
+    if (plugin.mcpServers !== './.mcp.json') {
+      fail('plugin.json must declare mcpServers as "./.mcp.json".');
+    }
+    if (!plugin.interface?.displayName) {
+      fail('plugin.json requires interface.displayName.');
+    }
+    if ((plugin.interface?.defaultPrompt ?? []).length > 3) {
+      fail('plugin.json interface.defaultPrompt accepts at most 3 entries.');
+    }
+  }
+
+  const marketplace = readJsonFile(
+    path.join(repoRoot, '.agents', 'plugins', 'marketplace.json'),
+    '.agents/plugins/marketplace.json',
+  );
+  if (marketplace) {
+    const entry = (marketplace.plugins ?? []).find((item) => item?.name === 'hrizn');
+    if (!entry) {
+      fail('marketplace.json must list a plugin entry named "hrizn".');
+    } else if (entry.source?.path !== './plugins/hrizn') {
+      fail('marketplace.json hrizn entry must source ./plugins/hrizn.');
+    } else if (!entry.policy?.installation || !entry.policy?.authentication) {
+      fail('marketplace.json hrizn entry requires policy.installation and policy.authentication.');
+    }
   }
 }
 
