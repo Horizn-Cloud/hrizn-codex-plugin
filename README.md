@@ -1,21 +1,31 @@
-# Hrizn for OpenAI ChatGPT / Codex
+# Hrizn for OpenAI Codex
 
-**Content Operating System for automotive dealerships.**
+Connect **OpenAI Codex** to your Hrizn dealership data. After a one-time sign-in,
+you can ask about live inventory, published content, IdeaCloud research, OEM ad
+compliance, reviews, social posts, and local market pricing — without leaving Codex.
 
-Submission and operator package for [Hrizn MCP](https://api-docs.hrizn.io/guides/hrizn-mcp) on OpenAI ChatGPT, Codex, and ChatGPT Work. The hosted MCP server lives at `https://mcp.app.hrizn.io/mcp`; this repository holds listing copy, `chatgpt-app-submission.json`, validation scripts, and Codex skill guidance — not a duplicate MCP server.
+**MCP URL:** `https://mcp.app.hrizn.io/mcp`
 
-## Repository layout
+You do not need an API key. Codex uses OAuth.
 
-| Path | Purpose |
-| --- | --- |
-| `.agents/plugins/marketplace.json` | Codex marketplace manifest (repo root) |
-| `plugins/hrizn/` | The Codex plugin: `.codex-plugin/plugin.json`, `.mcp.json`, `skills/`, `assets/` |
-| `chatgpt-app-submission.json` | Upload artifact for [OpenAI Apps management](https://platform.openai.com/apps-manage) |
-| `scripts/` | Generate and validate the submission JSON |
-| `skills/chatgpt-app-submission/` | Codex skill for regenerating the submission artifact |
-| `docs/` | Operator runbook (portal, OAuth callbacks, Auth0) |
+---
 
-## Install in Codex
+## 1. Save a dealership grant first
+
+Do this once in Hrizn. Skipping it is the most common “no tools” failure.
+
+1. Sign in at [app.hrizn.io](https://app.hrizn.io).
+2. Open **MCP** in the left navigation.
+3. Select at least one dealership and **Save**.
+
+Granted rooftops need **Teams or higher with API Access**. Hrizn Market Maker
+and Social Hub publishing need **Unlimited** on that grant.
+
+Full product guide: [Hrizn MCP](https://api-docs.hrizn.io/guides/hrizn-mcp).
+
+---
+
+## 2. Install the plugin (Codex)
 
 **Settings → Plugins → Add plugin marketplace**
 
@@ -25,58 +35,78 @@ Submission and operator package for [Hrizn MCP](https://api-docs.hrizn.io/guides
 | Git ref | `main` |
 | Sparse paths | *leave empty* |
 
-Codex reads `.agents/plugins/marketplace.json` from the repository root, so a sparse path that excludes it (for example `plugins/codex`) fails with `marketplace root does not contain a supported manifest`. Install **Hrizn** from the marketplace, then sign in with OAuth when prompted.
+Codex reads `.agents/plugins/marketplace.json` from the repository root. A sparse
+path that excludes it (for example `plugins/codex`) fails with
+`marketplace root does not contain a supported manifest`.
 
-## Quick start
+Install **Hrizn**, then complete OAuth when Codex prompts. The marketplace is
+set to authenticate on install.
 
-```bash
-npm run generate   # writes chatgpt-app-submission.json (62 tools)
-npm run validate   # checks the submission JSON plus plugin and marketplace manifests
-```
+---
 
-## OpenAI portal
+## 3. Or add the MCP server by hand
 
-1. Open [platform.openai.com/apps-manage](https://platform.openai.com/apps-manage).
-2. Add MCP URL `https://mcp.app.hrizn.io/mcp` and select **Scan Tools**.
-3. Upload `chatgpt-app-submission.json` when the portal offers Codex-assisted import.
-4. After Scan Tools, union-add the instance OAuth callback on Auth0 (see [docs/SUBMISSION.md](docs/SUBMISSION.md)).
-
-## Codex usage without the marketplace
+If you are not using the marketplace, add this to `~/.codex/config.toml`:
 
 ```toml
-# ~/.codex/config.toml
 [mcp_servers.hrizn]
 url = "https://mcp.app.hrizn.io/mcp"
 scopes = ["mcp:access", "offline_access"]
 ```
 
-Sign in with OAuth when prompted. Save dealership grants on **MCP** in app.hrizn.io before calling tools.
+Then sign in:
 
-### `scopes` is required
-
-Without it, Codex builds its scope list from the Auth0 discovery document (`openid profile offline_access …`), which by design never advertises custom API scopes. Auth0 then mints a token with the correct audience but no `mcp:access`, and every call fails:
-
-```
-{"code":-32001,"message":"MCP access token missing mcp:access"}
+```bash
+codex mcp login hrizn
 ```
 
-Codex reports this only as a missing MCP server — the tools silently do not appear. If you already authenticated without `scopes`, re-run login after adding it:
+### Why `scopes` is required
+
+Without it, Codex builds its scope list from Auth0’s discovery document, which
+never lists custom API scopes. Auth0 then mints a token with the right audience
+but no `mcp:access`, and every call fails. Codex only shows that as a missing
+MCP server — the tools never appear.
+
+If you already signed in without `scopes`:
 
 ```bash
 codex mcp logout hrizn && codex mcp login hrizn
 ```
 
-One-off equivalent: `codex mcp login hrizn --scopes mcp:access,offline_access`.
+---
 
-This cannot be fixed on the Auth0 side. `api.accessToken.addScope` in a Post Login Action is refused for third-party applications (`Attempting to add scopes (mcp:access) to an access token for a third-party application`), and every MCP OAuth client is third-party. The client has to request the scope.
+## 4. Try it
 
-Full operator workflow: [docs/SUBMISSION.md](docs/SUBMISSION.md).
+- “Show inventory health for my dealership.”
+- “Find vehicles on our lot that have been in stock over 60 days.”
+- “List our latest published articles and content opportunities.”
+- “Check this ad copy for OEM compliance. Don’t apply fixes until I confirm.”
 
-## Related repositories
+Writes (publish, delete, review replies, social posts) ask for confirmation
+first. That is expected.
 
-- [hrizn-claude-plugin](https://github.com/Horizn-Cloud/hrizn-claude-plugin) — Claude Code marketplace
-- [hrizn-cursor-plugin](https://github.com/Horizn-Cloud/hrizn-cursor-plugin) — Cursor marketplace
-- [hrizn-antigravity-plugin](https://github.com/Horizn-Cloud/hrizn-antigravity-plugin) — Google Antigravity
+---
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| No tools / MCP server omitted | Confirm `scopes = ["mcp:access", "offline_access"]`, then log out and log in again. |
+| `mcp_grant_required` | Save a dealership on **MCP** in Hrizn, then reconnect. |
+| OAuth succeeds, still no tools | Confirm the grant is saved for the **same** Hrizn user you signed in as. |
+| Marketplace install error | Leave **Sparse paths** empty. |
+| Market or social writes denied | Those need **Unlimited** on the granted rooftop. |
+
+Need a human? [hrizn.io/support](https://hrizn.io/support)
+
+---
+
+## Related
+
+- [Hrizn MCP docs](https://api-docs.hrizn.io/guides/hrizn-mcp)
+- [Claude plugin](https://github.com/Horizn-Cloud/hrizn-claude-plugin)
+- [Cursor plugin](https://github.com/Horizn-Cloud/hrizn-cursor-plugin)
+- [Gemini CLI / Antigravity plugin](https://github.com/Horizn-Cloud/hrizn-antigravity-plugin)
 
 ## License
 

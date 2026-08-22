@@ -37,8 +37,8 @@
     "termsOfServiceURL": "https://hrizn.io/terms",
     "defaultPrompt": [
       "Show inventory health for my dealership",
-      "Draft a model landing page for our best-selling trim",
-      "Check this draft for OEM compliance issues"
+      "Find vehicles on our lot that have been in stock over 60 days",
+      "List our latest published articles and content opportunities"
     ],
     "brandColor": "#566BA1",
     "composerIcon": "./assets/app-icon.png",

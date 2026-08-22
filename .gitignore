@@ -13,3 +13,11 @@
 tmp/
 temp/
 node_modules/
+
+# OpenAI portal / operator packet — not part of the public Codex plugin
+chatgpt-app-submission.json
+submission/
+scripts/
+docs/
+skills/chatgpt-app-submission/
+package.json
