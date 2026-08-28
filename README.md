@@ -6,7 +6,8 @@ compliance, reviews, social posts, and local market pricing — without leaving 
 
 **MCP URL:** `https://mcp.app.hrizn.io/mcp`
 
-You do not need an API key. Codex uses OAuth.
+You do not need an API key. Codex uses OAuth against the Hrizn MCP host
+authorization server (`https://mcp.app.hrizn.io`).
 
 ---
 
@@ -62,10 +63,12 @@ codex mcp login hrizn
 
 ### Why `scopes` is required
 
-Without it, Codex builds its scope list from Auth0’s discovery document, which
-never lists custom API scopes. Auth0 then mints a token with the right audience
-but no `mcp:access`, and every call fails. Codex only shows that as a missing
-MCP server — the tools never appear.
+Keep `scopes = ["mcp:access", "offline_access"]`. Hrizn’s authorization-server
+metadata at
+`https://mcp.app.hrizn.io/.well-known/oauth-authorization-server` lists those
+scopes, but Codex can still omit `mcp:access` unless the config asks for it
+explicitly. A token without that scope is rejected, and Codex only shows a
+missing MCP server — the tools never appear.
 
 If you already signed in without `scopes`:
 

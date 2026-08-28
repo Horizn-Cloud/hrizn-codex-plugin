@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://mcp.app.hrizn.io/mcp",
       "scopes": ["mcp:access", "offline_access"],
-      "note": "Hosted Hrizn MCP server. OAuth on first connection; save at least one dealership grant on the MCP page in app.hrizn.io before calling tools. The scopes entry is required: Codex otherwise derives its scope list from the Auth0 discovery document, which cannot advertise custom API scopes, and the resulting token is rejected with 'MCP access token missing mcp:access'."
+      "note": "Hosted Hrizn MCP server. OAuth on first connection; save at least one dealership grant on the MCP page in app.hrizn.io before calling tools. Keep the scopes entry: Codex otherwise may skip mcp:access even though the MCP host RFC 8414 document (https://mcp.app.hrizn.io/.well-known/oauth-authorization-server) advertises it, and the resulting token is rejected with 'MCP access token missing mcp:access'."
     }
   }
 }
